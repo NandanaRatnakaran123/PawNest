@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #b04a12;
+  --color-brand-dark: #8c390c;
+  --color-brand-soft: #fdeee3;
+  --color-background: #fffaf5;
+  --color-surface: #ffffff;
+  --color-foreground: #2b211b;
+  --color-muted: #6b5d53;
+  --color-line: #eaded3;
+  --color-sun-soft: #fff3c9;
+  --color-teal: #1f7168;
+  --color-teal-soft: #e3f4f1;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-rise: rise 0.7s ease-out both;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-slow-zoom: slow-zoom 12s ease-in-out infinite alternate;
+
+  @keyframes slow-zoom {
+    to {
+      scale: 1.1;
+    }
+  }
+  --animate-paw-step: paw-step 4s ease-in-out infinite both;
+  --animate-ping-soft: ping-soft 2.4s ease-out infinite both;
+
+  @keyframes paw-step {
+    0%,
+    70%,
+    100% {
+      opacity: 0.12;
+      scale: 0.7;
+    }
+    15%,
+    40% {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @keyframes ping-soft {
+    from {
+      opacity: 1;
+    }
+    70%,
+    to {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-18px) rotate(6deg);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito);
+}
+
+body {
+  /* Faint paw prints behind every page. */
+  background: var(--color-background) url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%20fill%3D'%23b04a12'%20fill-opacity%3D'0.055'%3E%3Cg%20transform%3D'translate(30%2040)%20rotate(-20)'%3E%3Cellipse%20cx%3D'0'%20cy%3D'8'%20rx%3D'10'%20ry%3D'8'%2F%3E%3Ccircle%20cx%3D'-12'%20cy%3D'-4'%20r%3D'4.5'%2F%3E%3Ccircle%20cx%3D'-4'%20cy%3D'-11'%20r%3D'4.5'%2F%3E%3Ccircle%20cx%3D'6'%20cy%3D'-11'%20r%3D'4.5'%2F%3E%3Ccircle%20cx%3D'13'%20cy%3D'-3'%20r%3D'4.5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(120%20125)%20rotate(25)'%3E%3Cellipse%20cx%3D'0'%20cy%3D'8'%20rx%3D'10'%20ry%3D'8'%2F%3E%3Ccircle%20cx%3D'-12'%20cy%3D'-4'%20r%3D'4.5'%2F%3E%3Ccircle%20cx%3D'-4'%20cy%3D'-11'%20r%3D'4.5'%2F%3E%3Ccircle%20cx%3D'6'%20cy%3D'-11'%20r%3D'4.5'%2F%3E%3Ccircle%20cx%3D'13'%20cy%3D'-3'%20r%3D'4.5'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  color: var(--color-foreground);
+}
+
+.tilt {
+  transform-style: preserve-3d;
+}
+
+/* A thick bottom edge and a soft ground shadow. */
+.card-3d {
+  box-shadow:
+    0 8px 0 #ecd9c8,
+    0 28px 36px -18px rgb(43 33 27 / 0.35);
+}
+
+/* Spotlight and floor shadow behind a 3D icon. */
+.stage {
+  background-image:
+    radial-gradient(ellipse 35% 9% at 50% 86%, rgb(43 33 27 / 0.18), transparent 100%),
+    radial-gradient(circle at 50% 35%, #fff, var(--stage, var(--color-brand-soft)) 80%);
+}
+
+/* Neighbouring cards get different spotlight colours. */
+li:nth-child(5n + 2) .stage {
+  --stage: #cdece6;
+}
+li:nth-child(5n + 3) .stage {
+  --stage: #ffe9a3;
+}
+li:nth-child(5n + 4) .stage {
+  --stage: #fbdbe6;
+}
+li:nth-child(5n + 5) .stage {
+  --stage: #e7defa;
+}
+
+.text-3d {
+  text-shadow:
+    0 1px 0 #e6cdb8,
+    0 2px 0 #dcbea5,
+    0 3px 0 #d2af93,
+    0 4px 0 #c8a183,
+    0 12px 18px rgb(43 33 27 / 0.2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tilt {
+    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.5s ease-out;
+  }
+
+  /* Lifts the icon above its card while the card tilts. */
+  .tilt .pop {
+    transform: translateZ(50px);
+  }
+
+  .tilt .pop-sm {
+    transform: translateZ(25px);
+  }
+
+  /* Fade up on scroll, in browsers that support scroll-driven animations. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: flip-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+/* Cards swing up from the floor as they scroll into view. */
+@keyframes flip-up {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 60px, -120px) rotateX(40deg);
+  }
+}
